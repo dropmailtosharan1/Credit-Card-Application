@@ -1,0 +1,9 @@
+[
+  { "id": "card-4821", "name": "Everyday Rewards", "number": "4111 1111 1111 4821", "last4": "4821", "cvv": "482", "network": "VISA", "tier": "WORLD", "status": "Active", "holder": "OLIVIA MARTIN", "expiresOn": "09/29", "creditLimit": 12000, "currentBalance": 1845.22 },
+  { "id": "card-1904", "name": "Travel Plus", "number": "4111 1111 1111 1904", "last4": "1904", "cvv": "171", "network": "VISA", "tier": "PLATINUM", "status": "Active", "holder": "OLIVIA MARTIN", "expiresOn": "09/30", "creditLimit": 25000, "currentBalance": 4312.8 },
+  { "id": "card-3307", "name": "Online Shopping", "number": "5555 5555 5555 3307", "last4": "3307", "cvv": "634", "network": "MASTERCARD", "tier": "GOLD", "status": "Active", "holder": "OLIVIA MARTIN", "expiresOn": "03/28", "creditLimit": 5000, "currentBalance": 1260.45 },
+  { "id": "card-6640", "name": "Business Card", "number": "5555 5555 5555 6640", "last4": "6640", "cvv": "905", "network": "MASTERCARD", "tier": "PLATINUM", "status": "Locked", "holder": "OLIVIA MARTIN", "expiresOn": "11/27", "creditLimit": 15000, "currentBalance": 6902.1 },
+  { "id": "card-2295", "name": "Starter Card", "number": "4111 1111 1111 2295", "last4": "2295", "cvv": "258", "network": "VISA", "tier": "CLASSIC", "status": "Pending", "holder": "OLIVIA MARTIN", "expiresOn": "12/31", "creditLimit": 1500, "currentBalance": 0 }
+]
+ 
+ 

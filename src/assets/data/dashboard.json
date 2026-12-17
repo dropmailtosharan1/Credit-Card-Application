@@ -1,0 +1,37 @@
+{
+  "userView": {
+    "greeting": "Your money, in focus.",
+    "subtitle": "A clear view of your accounts, cards and everyday spending.",
+    "balance": {
+      "currentBalance": 12840.65,
+      "changePercent": 4.8,
+      "changeLabel": "vs. last month",
+      "trend": [37, 52, 45, 70, 58, 82, 66, 94, 73, 100, 79, 91],
+      "trendLabels": ["JUL", "SEP", "NOV", "DEC"]
+    },
+    "credit": {
+      "available": 8250,
+      "used": 1750,
+      "limit": 10000,
+      "nextPaymentDate": "Jan 04, 2027"
+    },
+    "payment": {
+      "amountDue": 420.8,
+      "minimumDue": 35,
+      "dueDate": "Jan 04, 2027"
+    },
+    "cardIds": ["card-4821", "card-1904"]
+  },
+  "adminView": {
+    "greeting": "Good morning, Isabella.",
+    "subtitle": "Here is the latest across your CardDemo platform.",
+    "metrics": [
+      { "id": "users", "label": "TOTAL USERS", "value": "2,481", "detail": "+38 this month", "icon": "groups", "tone": "teal" },
+      { "id": "cards", "label": "ACTIVE CARDS", "value": "3,906", "detail": "+2.4% from last month", "icon": "credit_card", "tone": "orange" },
+      { "id": "transactions", "label": "TRANSACTIONS TODAY", "value": "8,624", "detail": "+12.8% from yesterday", "icon": "swap_horiz", "tone": "blue" },
+      { "id": "health", "label": "SYSTEM HEALTH", "value": "99.98%", "detail": "All systems operational", "icon": "task_alt", "tone": "red" }
+    ]
+  }
+}
+ 
+ 

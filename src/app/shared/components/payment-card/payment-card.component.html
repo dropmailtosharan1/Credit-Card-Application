@@ -1,0 +1,27 @@
+    <div class="mini-card" [class.primary-card]="variant() === 'primary'" [class.secondary-card]="variant() === 'secondary'">
+      <div class="mini-card-top">
+        <span class="card-label">CARDDEMO <b>{{ card().tier }}</b></span>
+        <mat-icon>contactless</mat-icon>
+      </div>
+      <span class="mini-card-chip" aria-hidden="true"></span>
+      <div class="mini-card-number">{{ detailsVisible() ? card().number : '•••• •••• •••• ' + card().last4 }}</div>
+      <div class="mini-card-meta">
+        <span>Valid Thru {{ card().expiresOn }}</span>
+        <span class="cvv-value">CVV {{ detailsVisible() ? card().cvv : '•••' }}</span>
+        <button
+          mat-icon-button
+          type="button"
+          class="cvv-toggle"
+          [attr.aria-label]="detailsVisible() ? 'Hide card number and CVV' : 'Show card number and CVV'"
+          (click)="toggleDetails($event)"
+        >
+          <mat-icon>{{ detailsVisible() ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </div>
+      <div class="mini-card-bottom">
+        <span>{{ card().holder }}</span>
+        <strong>{{ card().network }}</strong>
+      </div>
+    </div>
+
+ 

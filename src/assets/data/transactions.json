@@ -1,0 +1,12 @@
+[
+  { "id": "txn-001", "merchant": "Whole Foods Market", "category": "Groceries", "date": "Today, 10:42 AM", "card": "•••• 4821", "amount": -86.42, "status": "Posted" },
+  { "id": "txn-002", "merchant": "Uber Technologies", "category": "Transport", "date": "Today, 8:16 AM", "card": "•••• 4821", "amount": -24.8, "status": "Posted" },
+  { "id": "txn-003", "merchant": "Northstar Outfitters", "category": "Shopping", "date": "Yesterday", "card": "•••• 1904", "amount": -128.0, "status": "Pending" },
+  { "id": "txn-004", "merchant": "Cedar & Stone Cafe", "category": "Dining", "date": "Yesterday", "card": "•••• 4821", "amount": -18.65, "status": "Posted" },
+  { "id": "txn-005", "merchant": "Lumen Energy", "category": "Utilities", "date": "Dec 12, 2026", "card": "•••• 1904", "amount": -94.3, "status": "Posted" },
+  { "id": "txn-006", "merchant": "Blue Bottle Coffee", "category": "Dining", "date": "Dec 12, 2026", "card": "•••• 4821", "amount": -6.75, "status": "Posted" },
+  { "id": "txn-007", "merchant": "Metro Transit", "category": "Transport", "date": "Dec 11, 2026", "card": "•••• 1904", "amount": -42.0, "status": "Posted" },
+  { "id": "txn-008", "merchant": "Apple Services", "category": "Subscriptions", "date": "Dec 10, 2026", "card": "•••• 4821", "amount": -9.99, "status": "Pending" }
+]
+ 
+ 

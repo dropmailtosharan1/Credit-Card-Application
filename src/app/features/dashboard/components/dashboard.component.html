@@ -1,0 +1,134 @@
+@switch (state().status) {
+  @case ('loading') {
+    <app-status-message status="loading" message="Loading your dashboard..." />
+  }
+  @case ('error') {
+    <app-status-message status="error" [message]="state().error ?? ''" />
+  }
+  @default {
+    @if (data(); as view) {
+      @if (role() === 'user') {
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow">{{ today }} <span>·</span> Welcome back</p>
+            <h1>{{ view.userView.greeting }}</h1>
+            <p class="heading-subtitle">{{ view.userView.subtitle }}</p>
+          </div>
+          <button mat-flat-button class="primary-action" routerLink="/transactions">
+            <mat-icon>swap_vert</mat-icon>View transactions
+          </button>
+        </section>
+ 
+        <section class="overview-grid" aria-label="Account summary">
+          <article class="balance-panel">
+            <div class="panel-kicker"><span>ACCOUNT BALANCE</span></div>
+            <div class="balance-number">{{ view.userView.balance.currentBalance | currency }}</div>
+            <div class="balance-meta">
+              <span class="trend-up"><mat-icon>north_east</mat-icon> {{ view.userView.balance.changePercent }}%</span>
+              <span>{{ view.userView.balance.changeLabel }}</span>
+            </div>
+            <div class="balance-chart" aria-label="Balance trend">
+              @for (height of view.userView.balance.trend; track $index) {
+                <span [style.height.%]="height"></span>
+              }
+            </div>
+            <div class="chart-labels">
+              @for (label of view.userView.balance.trendLabels; track label) {
+                <span>{{ label }}</span>
+              }
+            </div>
+          </article>
+ 
+          <article class="metric-panel credit-panel">
+            <div class="panel-kicker"><span>AVAILABLE CREDIT</span><mat-icon>credit_score</mat-icon></div>
+            <div class="metric-number">{{ view.userView.credit.available | currency }}</div>
+            <div class="credit-progress"><span [style.width.%]="creditUsedPercent()"></span></div>
+            <div class="metric-foot">
+              <span>{{ view.userView.credit.used | currency }} used</span>
+              <span>{{ view.userView.credit.limit | currency }} limit</span>
+            </div>
+          </article>
+ 
+          <article class="metric-panel due-panel">
+            <div class="panel-kicker"><span>NEXT PAYMENT</span><mat-icon>event</mat-icon></div>
+            <div class="metric-number">{{ view.userView.payment.amountDue | currency }}</div>
+            <div class="due-date">
+              <span class="due-date-icon"><mat-icon>calendar_today</mat-icon></span>
+              <span>
+                <strong>Due {{ view.userView.payment.dueDate }}</strong>
+                <small>Minimum payment {{ view.userView.payment.minimumDue | currency }}</small>
+              </span>
+            </div>
+            <button mat-stroked-button class="pay-action" routerLink="/bill-pay">
+              Pay bill <mat-icon>arrow_forward</mat-icon>
+            </button>
+          </article>
+        </section>
+ 
+        <section class="section-panel cards-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">PAYMENT METHODS</p>
+              <h2>Your cards</h2>
+            </div>
+            <button mat-button class="text-action" routerLink="/cards">
+              Manage <mat-icon>arrow_forward</mat-icon>
+            </button>
+          </div>
+          @if (cardsState().status === 'loading') {
+            <app-status-message status="loading" message="Loading cards..." />
+          } @else if (cardsState().status === 'error') {
+            <app-status-message status="error" [message]="cardsState().error ?? ''" />
+          } @else if (dashboardCards().length === 0) {
+            <app-status-message status="empty" message="No dashboard cards found." />
+          } @else {
+          <div class="cards-row">
+          @for (card of dashboardCards(); track card.id) {
+            <div class="card-item">
+            <app-payment-card [card]="card" [variant]="$index === 0 ? 'primary' : 'secondary'" />
+            <div class="card-summary">
+              <span class="card-state-dot"></span>
+              <span>{{ card.name }}</span>
+              <strong>{{ card.status }}</strong>
+            </div>
+            <div class="card-actions">
+              <button mat-button class="text-action" routerLink="/reports" [queryParams]="{ card: card.id }">
+                Report <mat-icon>query_stats</mat-icon>
+              </button>
+              <button mat-button class="text-action" routerLink="/bill-pay" [queryParams]="{ card: card.id }">
+                Pay bill <mat-icon>arrow_forward</mat-icon>
+              </button>
+            </div>
+            </div>
+          }
+          </div>
+          }
+        </section>
+      } @else {
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow">OPERATIONS CONSOLE <span>·</span> {{ today }}</p>
+            <h1>{{ view.adminView.greeting }}</h1>
+            <p class="heading-subtitle">{{ view.adminView.subtitle }}</p>
+          </div>
+          <button mat-flat-button class="primary-action" routerLink="/admin/users">
+            <mat-icon>person_add</mat-icon>Manage users
+          </button>
+        </section>
+ 
+        <section class="admin-metrics">
+          @for (metric of view.adminView.metrics; track metric.id) {
+            <article class="admin-metric">
+              <span class="admin-metric-icon {{ metric.tone }}"><mat-icon>{{ metric.icon }}</mat-icon></span>
+              <span class="admin-metric-label">{{ metric.label }}</span>
+              <strong>{{ metric.value }}</strong>
+              <small>{{ metric.detail }}</small>
+            </article>
+          }
+        </section>
+      }
+    }
+  }
+}
+ 
+ 

@@ -1,0 +1,44 @@
+{
+  "online": [
+    { "transaction": "CC00", "map": "COSGN00", "program": "COSGN00C", "functionName": "Signon screen", "access": "All users" },
+    { "transaction": "CM00", "map": "COMEN01", "program": "COMEN01C", "functionName": "Main menu", "access": "Regular user" },
+    { "transaction": "CAVW", "map": "COACTVW", "program": "COACTVWC", "functionName": "Account view", "access": "Regular user" },
+    { "transaction": "CAUP", "map": "COACTUP", "program": "COACTUPC", "functionName": "Account update", "access": "Regular user" },
+    { "transaction": "CCLI", "map": "COCRDLI", "program": "COCRDLIC", "functionName": "Credit card list", "access": "Regular user" },
+    { "transaction": "CCDL", "map": "COCRDSL", "program": "COCRDSLC", "functionName": "Credit card view", "access": "Regular user" },
+    { "transaction": "CCUP", "map": "COCRDUP", "program": "COCRDUPC", "functionName": "Credit card update", "access": "Regular user" },
+    { "transaction": "CT00", "map": "COTRN00", "program": "COTRN00C", "functionName": "Transaction list", "access": "Regular user" },
+    { "transaction": "CT01", "map": "COTRN01", "program": "COTRN01C", "functionName": "Transaction view", "access": "Regular user" },
+    { "transaction": "CT02", "map": "COTRN02", "program": "COTRN02C", "functionName": "Transaction add", "access": "Regular user" },
+    { "transaction": "CR00", "map": "CORPT00", "program": "CORPT00C", "functionName": "Transaction reports", "access": "Regular user" },
+    { "transaction": "CB00", "map": "COBIL00", "program": "COBIL00C", "functionName": "Bill payment", "access": "Regular user" },
+    { "transaction": "CA00", "map": "COADM01", "program": "COADM01C", "functionName": "Admin menu", "access": "Admin user" },
+    { "transaction": "CU00", "map": "COUSR00", "program": "COUSR00C", "functionName": "List users", "access": "Admin user" },
+    { "transaction": "CU01", "map": "COUSR01", "program": "COUSR01C", "functionName": "Add user", "access": "Admin user" },
+    { "transaction": "CU02", "map": "COUSR02", "program": "COUSR02C", "functionName": "Update user", "access": "Admin user" },
+    { "transaction": "CU03", "map": "COUSR03", "program": "COUSR03C", "functionName": "Delete user", "access": "Admin user" }
+  ],
+  "batch": [
+    { "job": "DUSRSECJ", "program": "IEBGENER", "functionName": "Initial load of user security file", "status": "Complete", "lastRun": "Dec 15, 2026 · 06:00" },
+    { "job": "DEFGDGB", "program": "IDCAMS", "functionName": "Setup GDG bases", "status": "Complete", "lastRun": "Dec 15, 2026 · 06:04" },
+    { "job": "ACCTFILE", "program": "IDCAMS", "functionName": "Refresh account master", "status": "Complete", "lastRun": "Dec 15, 2026 · 06:10" },
+    { "job": "CARDFILE", "program": "IDCAMS", "functionName": "Refresh card master", "status": "Complete", "lastRun": "Dec 15, 2026 · 06:14" },
+    { "job": "CUSTFILE", "program": "IDCAMS", "functionName": "Refresh customer master", "status": "Complete", "lastRun": "Dec 15, 2026 · 06:16" },
+    { "job": "DISCGRP", "program": "IDCAMS", "functionName": "Load disclosure group file", "status": "Complete", "lastRun": "Dec 15, 2026 · 06:18" },
+    { "job": "TRANFILE", "program": "IDCAMS", "functionName": "Load transaction master file", "status": "Running", "lastRun": "Dec 15, 2026 · 06:22" },
+    { "job": "TRANCATG", "program": "IDCAMS", "functionName": "Load transaction category types", "status": "Complete", "lastRun": "Dec 15, 2026 · 06:19" },
+    { "job": "TRANTYPE", "program": "IDCAMS", "functionName": "Load transaction type file", "status": "Complete", "lastRun": "Dec 15, 2026 · 06:20" },
+    { "job": "XREFFILE", "program": "IDCAMS", "functionName": "Account, card and customer cross reference", "status": "Complete", "lastRun": "Dec 15, 2026 · 06:21" },
+    { "job": "CLOSEFIL", "program": "IEFBR14", "functionName": "Close VSAM files in CICS", "status": "Complete", "lastRun": "Dec 15, 2026 · 06:22" },
+    { "job": "TCATBALF", "program": "IDCAMS", "functionName": "Refresh transaction category balance", "status": "Complete", "lastRun": "Dec 15, 2026 · 06:23" },
+    { "job": "TRANBKP", "program": "IDCAMS", "functionName": "Refresh transaction master", "status": "Complete", "lastRun": "Dec 15, 2026 · 06:25" },
+    { "job": "POSTTRAN", "program": "CBTRN02C", "functionName": "Transaction processing job", "status": "Queued", "lastRun": "Dec 15, 2026 · 06:30" },
+    { "job": "TRANIDX", "program": "IDCAMS", "functionName": "Define alternate index for transaction file", "status": "Queued", "lastRun": "Dec 15, 2026 · 06:35" },
+    { "job": "OPENFIL", "program": "IEFBR14", "functionName": "Open files in CICS", "status": "Queued", "lastRun": "Dec 15, 2026 · 06:40" },
+    { "job": "INTCALC", "program": "CBACT04C", "functionName": "Run interest calculations", "status": "Scheduled", "lastRun": "Dec 15, 2026 · 23:00" },
+    { "job": "COMBTRAN", "program": "SORT", "functionName": "Combine transaction files", "status": "Scheduled", "lastRun": "Dec 16, 2026 · 00:30" },
+    { "job": "CREASTMT", "program": "CBSTM03A", "functionName": "Produce transaction statement", "status": "Scheduled", "lastRun": "Dec 16, 2026 · 01:00" }
+  ]
+}
+ 
+ 

@@ -1,0 +1,29 @@
+:host {
+  display: block;
+}
+ 
+.edit-action,
+.delete-action {
+  --mat-icon-button-icon-color: var(--action-color);
+  color: var(--action-color);
+ 
+  mat-icon {
+    color: var(--action-color);
+  }
+}
+ 
+.edit-action {
+  --action-color: #3a4a46;
+}
+ 
+.delete-action {
+  --action-color: var(--mat-sys-error, #ba1a1a);
+}
+ 
+.user-cell { display: inline-flex; align-items: center; gap: 9px; }
+.user-avatar { display: grid; width: 29px; height: 29px; place-items: center; border-radius: 50%; background: #e9f0e9; color: #4e7564; font-size: 9px; font-weight: 700; }
+.user-cell > span:last-child { display: grid; gap: 3px; }
+.user-cell strong { color: #3e4e47; font-size: 10px; font-weight: 650; }
+.user-cell small { color: #929b96; font-size: 9px; }
+ 
+ 

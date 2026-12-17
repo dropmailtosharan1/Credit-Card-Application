@@ -1,0 +1,17 @@
+{
+  "user": [
+    { "id": "overview", "label": "Overview", "icon": "space_dashboard", "group": "Workspace", "route": "/dashboard" },
+    { "id": "accounts", "label": "Accounts", "icon": "account_balance_wallet", "group": "Workspace", "route": "/accounts" },
+    { "id": "cards", "label": "Cards", "icon": "credit_card", "group": "Workspace", "route": "/cards" },
+    { "id": "transactions", "label": "Transactions", "icon": "swap_vert", "group": "Activity", "route": "/transactions" },
+    { "id": "reports", "label": "Reports", "icon": "query_stats", "group": "Activity", "route": "/reports" },
+    { "id": "bill-pay", "label": "Bill pay", "icon": "receipt_long", "group": "Activity", "route": "/bill-pay" }
+  ],
+  "admin": [
+    { "id": "overview", "label": "Overview", "icon": "space_dashboard", "group": "Workspace", "route": "/dashboard" },
+    { "id": "users", "label": "User management", "icon": "manage_accounts", "group": "Administration", "route": "/admin/users" },
+    { "id": "inventory", "label": "Application inventory", "icon": "account_tree", "group": "Administration", "route": "/admin/inventory" }
+  ]
+}
+ 
+ 

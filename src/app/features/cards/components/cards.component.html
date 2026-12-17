@@ -1,0 +1,64 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">PAYMENT METHODS</p>
+    <h1>Your cards</h1>
+    <p class="heading-subtitle">All the cards linked to your CardDemo profile.</p>
+  </div>
+</section>
+ 
+@switch (state().status) {
+  @case ('loading') {
+    <app-status-message status="loading" message="Loading cards..." />
+  }
+  @case ('error') {
+    <app-status-message status="error" [message]="state().error ?? ''" />
+  }
+  @default {
+    @if (deleteError()) {
+      <app-status-message status="error" [message]="deleteError()" />
+    }
+    @if (cards().length === 0) {
+      <app-status-message status="empty" message="No cards found." />
+    } @else {
+      <section class="cards-grid">
+        @for (card of cards(); track card.id) {
+          <div>
+          <article
+            class="card-tile"
+            role="button"
+            tabindex="0"
+            [attr.aria-label]="'View details for ' + card.name"
+            (click)="openDetails(card)"
+            (keydown.enter)="openDetails(card)"
+          >
+            <app-payment-card [card]="card" [variant]="$index % 2 === 0 ? 'primary' : 'secondary'" />
+ 
+            <div class="card-details">
+              <div class="card-detail-row">
+                <span class="card-state-dot" [class.locked]="card.status === 'Locked'" [class.pending]="card.status === 'Pending'"></span>
+                <span>{{ card.name }}</span>
+                <strong [class.locked]="card.status === 'Locked'" [class.pending]="card.status === 'Pending'">{{ card.status }}</strong>
+              </div>
+              <div class="card-detail-row muted">
+                <span>Balance {{ card.currentBalance | currency }} of {{ card.creditLimit | currency }}</span>
+              </div>
+            </div>
+          </article>
+          <button
+            mat-button
+            type="button"
+            class="delete-card-action"
+            [attr.aria-label]="'Delete ' + card.name"
+            [disabled]="deletingId() !== null"
+            (click)="confirmDelete(card)"
+          >
+            <mat-icon>delete_outline</mat-icon>Delete card
+          </button>
+          </div>
+        }
+      </section>
+    }
+  }
+}
+ 
+ 

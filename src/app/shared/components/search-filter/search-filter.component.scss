@@ -1,0 +1,15 @@
+:host {
+  display: block;
+}
+ 
+.search-field { width: min(260px, 42vw); margin: 6px 0 -7px; }
+.search-field .mat-mdc-form-field-subscript-wrapper { display: none; }
+.search-field .mat-mdc-form-field-infix { min-height: 37px; padding-top: 8px; padding-bottom: 8px; }
+.search-field input { font-size: 10px; }
+.search-field mat-icon { color: #89948e; font-size: 18px; }
+ 
+@media (max-width: 560px) {
+  .search-field { width: 100%; }
+}
+ 
+ 

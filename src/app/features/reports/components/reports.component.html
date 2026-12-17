@@ -1,0 +1,76 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">REPORTS</p>
+    <h1>Card reports</h1>
+    <p class="heading-subtitle">Balances, remaining credit and utilization across all your cards.</p>
+  </div>
+</section>
+ 
+@switch (state().status) {
+  @case ('loading') {
+    <app-status-message status="loading" message="Loading reports..." />
+  }
+  @case ('error') {
+    <app-status-message status="error" [message]="state().error ?? ''" />
+  }
+  @default {
+    @if (cards().length === 0) {
+      <app-status-message status="empty" message="No cards found." />
+    } @else {
+      <section class="summary-grid">
+        <article class="summary-tile">
+          <span>Total balance</span>
+          <strong>{{ totals().balance | currency }}</strong>
+        </article>
+        <article class="summary-tile">
+          <span>Total credit limit</span>
+          <strong>{{ totals().limit | currency }}</strong>
+        </article>
+        <article class="summary-tile">
+          <span>Remaining credit</span>
+          <strong>{{ totals().remaining | currency }}</strong>
+        </article>
+        <article class="summary-tile">
+          <span>Overall utilization</span>
+          <strong>{{ totals().utilization | percent: '1.0-1' }}</strong>
+        </article>
+      </section>
+ 
+      <section class="report-list">
+        @for (card of cards(); track card.id) {
+          <article class="report-card" [class.selected]="card.id === selectedId()">
+            <app-payment-card [card]="card" [variant]="$index % 2 === 0 ? 'primary' : 'secondary'" />
+ 
+            <div class="report-details">
+              <div class="report-row">
+                <span>Current balance</span>
+                <strong>{{ card.currentBalance | currency }}</strong>
+              </div>
+              <div class="report-row">
+                <span>Remaining amount</span>
+                <strong>{{ card.creditLimit - card.currentBalance | currency }}</strong>
+              </div>
+              <div class="report-row">
+                <span>Credit limit</span>
+                <strong>{{ card.creditLimit | currency }}</strong>
+              </div>
+              <div class="report-row">
+                <span>Utilization</span>
+                <strong>{{ utilizationOf(card) | percent: '1.0-1' }}</strong>
+              </div>
+              <div class="utilization-bar" role="progressbar" [attr.aria-valuenow]="utilizationOf(card) * 100" aria-valuemin="0" aria-valuemax="100">
+                <span [style.width.%]="utilizationOf(card) * 100"></span>
+              </div>
+              <a mat-button class="text-action" [routerLink]="['/bill-pay']" [queryParams]="{ card: card.id }">
+                <mat-icon>payments</mat-icon>
+                Pay bill
+              </a>
+            </div>
+          </article>
+        }
+      </section>
+    }
+  }
+}
+ 
+ 

@@ -1,0 +1,92 @@
+:host {
+  display: block;
+}
+ 
+.overview-grid { display: grid; grid-template-columns: 1.45fr 1fr 1fr; gap: 14px; margin-bottom: 10px;}
+.balance-panel,.metric-panel,.admin-metric { border: 1px solid #e6e9e4; border-radius: 7px; background: #fff; }
+.balance-panel { min-height: 218px; padding: 16px 19px 13px; background: #e7f0e9; }
+.panel-kicker { display: flex; align-items: center; justify-content: space-between; color: #63756e; font-size: 9px; font-weight: 750; letter-spacing: .9px; }
+.panel-kicker button { width: 27px; height: 27px; color: #61766e; }
+.panel-kicker button mat-icon { font-size: 19px; }
+.panel-kicker > mat-icon { color: #6b8f82; font-size: 19px; }
+.balance-number,.metric-number { margin-top: 12px; color: #213932; font-size: 31px; font-weight: 650; letter-spacing: 0; line-height: 1; }
+.balance-number span,.metric-number span { color: #7d9188; font-size: 19px; font-weight: 450; }
+.balance-meta { display: flex; align-items: center; gap: 7px; margin-top: 8px; color: #819087; font-size: 10px; }
+.trend-up { display: inline-flex; align-items: center; gap: 2px; color: #288064; font-weight: 700; }
+.trend-up mat-icon { width: 13px; height: 13px; font-size: 13px; }
+.balance-chart { display: flex; height: 49px; align-items: flex-end; gap: 7px; margin-top: 8px; padding: 0 3px; border-bottom: 1px solid #bfd4c6; }
+.balance-chart span { flex: 1; min-width: 4px; border-radius: 3px 3px 0 0; background: #6da894; opacity: .78; }
+.balance-chart span:nth-child(3n) { background: #dbac62; }
+.chart-labels { display: flex; justify-content: space-between; margin: 7px 2px 0; color: #87978f; font-size: 8px; font-weight: 700; letter-spacing: .5px; }
+.metric-panel { min-height: 218px; padding: 16px 18px; }
+.metric-number { margin: 20px 0 17px; color: #263832; font-size: 28px; }
+.credit-progress { height: 6px; overflow: hidden; border-radius: 9px; background: #e8ede8; }
+.credit-progress span { display: block; width: 18%; height: 100%; border-radius: inherit; background: #55a283; }
+.metric-foot { display: flex; justify-content: space-between; margin-top: 9px; color: #87918b; font-size: 9px; }
+.metric-foot strong { color: #4a5a54; font-weight: 650; }
+.metric-divider { height: 1px; margin: 15px 0 11px; background: #edf0ec; }
+.due-panel { background: #fffaf1; border-color: #f0e7d6; }
+.due-date { display: flex; align-items: center; gap: 9px; margin: 3px 0 17px; }
+.due-date-icon { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 7px; background: #f7e9d1; color: #9b6b32; }
+.due-date-icon mat-icon { font-size: 17px; }
+.due-date > span:last-child { display: grid; gap: 3px; }
+.due-date strong { color: #46534b; font-size: 10px; }
+.due-date small { color: #8e958d; font-size: 9px; }
+.pay-action.mat-mdc-outlined-button { width: 100%; min-height: 33px; justify-content: space-between; border-color: #e8d4b5; border-radius: 4px; color: #76572f; font-size: 10px; }
+.pay-action mat-icon { width: 15px; height: 15px; font-size: 15px; }
+.content-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 14px; margin-top: 16px; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.section-heading .eyebrow { margin-bottom: 5px; }
+.section-heading h2 { margin: 0; color: #2b3c37; font-size: 15px; font-weight: 650; letter-spacing: 0; }
+.text-action.mat-mdc-button { min-width: 0; padding: 0 5px; color: #347565; font-size: 10px; font-weight: 650; }
+.text-action mat-icon { width: 14px; height: 14px; margin-left: 4px; font-size: 14px; }
+.section-heading > button[mat-icon-button] { color: #78857f; }
+.cards-panel { min-width: 0; }
+.cards-row { display: flex; flex-wrap: wrap; gap: 14px; }
+.card-item { flex: 1 1 260px; min-width: 0; }
+.card-item app-payment-card { margin-top: 15px; }
+.card-actions { display: flex; gap: 4px; margin-top: 4px; }
+.card-actions mat-icon { width: 14px; height: 14px; margin-left: 4px; font-size: 14px; }
+.card-actions .text-action { flex: 1; }
+.card-summary { display: flex; align-items: center; gap: 7px; margin-top: 11px; color: #66746d; font-size: 9px; }
+.card-summary strong { margin-left: auto; color: #3b7c61; font-size: 9px; }
+.card-state-dot { width: 6px; height: 6px; border-radius: 50%; background: #52a67f; }
+.admin-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.admin-metric { display: grid; grid-template-columns: 34px 1fr; align-items: center; column-gap: 10px; min-height: 124px; padding: 16px; }
+.admin-metric-icon { display: grid; width: 32px; height: 32px; grid-row: span 2; place-items: center; border-radius: 8px; }
+.admin-metric-icon mat-icon { width: 18px; height: 18px; font-size: 18px; }
+.admin-metric-icon.teal { background: #e4f1ea; color: #41836a; }
+.admin-metric-icon.orange { background: #faeddd; color: #b67d3d; }
+.admin-metric-icon.blue { background: #e7eef4; color: #5e7d95; }
+.admin-metric-icon.red { background: #f5e9e5; color: #a96d5b; }
+.admin-metric-label { color: #87918c; font-size: 8px; font-weight: 750; letter-spacing: .65px; }
+.admin-metric > strong { grid-column: 2; color: #263b34; font-size: 25px; font-weight: 650; line-height: 1.3; }
+.admin-metric > small { grid-column: 2; color: #87918b; font-size: 9px; }
+.admin-metric > small b { color: #398065; font-weight: 650; }
+ 
+@media (max-width: 1120px) {
+  .overview-grid { grid-template-columns: 1.25fr 1fr; }
+  .due-panel { grid-column: 1 / -1; min-height: 170px; }
+  .due-date { margin-bottom: 10px; }
+}
+@media (max-width: 800px) {
+  .admin-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .content-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .overview-grid { grid-template-columns: 1fr; gap: 10px; }
+  .balance-panel,.metric-panel { min-height: 195px; }
+  .due-panel { grid-column: auto; min-height: 180px; }
+  .content-grid { gap: 10px; margin-top: 10px; }
+  .cards-panel { padding: 15px 13px; }
+  .section-heading h2 { font-size: 14px; }
+  .section-heading .text-action { font-size: 9px; }
+  .admin-metrics { gap: 8px; }
+  .admin-metric { min-height: 112px; grid-template-columns: 29px 1fr; gap: 7px; padding: 11px 9px; }
+  .admin-metric-icon { width: 28px; height: 28px; }
+  .admin-metric-label { font-size: 7px; }
+  .admin-metric > strong { font-size: 21px; }
+  .admin-metric > small { font-size: 8px; }
+}
+ 
+ 

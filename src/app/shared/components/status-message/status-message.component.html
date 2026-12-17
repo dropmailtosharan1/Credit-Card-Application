@@ -1,0 +1,16 @@
+<div class="status-message {{ status() }}" role="status">
+  @switch (status()) {
+    @case ('loading') {
+      <mat-progress-spinner mode="indeterminate" diameter="32" />
+    }
+    @case ('error') {
+      <mat-icon>error_outline</mat-icon>
+    }
+    @default {
+      <mat-icon>search_off</mat-icon>
+    }
+  }
+  <p>{{ message() }}</p>
+</div>
+ 
+ 

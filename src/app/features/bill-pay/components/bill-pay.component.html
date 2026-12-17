@@ -1,0 +1,75 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">PAYMENTS</p>
+    <h1>Pay your bill</h1>
+    <p class="heading-subtitle">Make a payment toward the balance on one of your cards.</p>
+  </div>
+</section>
+ 
+@switch (state().status) {
+  @case ('loading') {
+    <app-status-message status="loading" message="Loading cards..." />
+  }
+  @case ('error') {
+    <app-status-message status="error" [message]="state().error ?? ''" />
+  }
+  @default {
+    @if (cards().length === 0) {
+      <app-status-message status="empty" message="No cards found." />
+    } @else {
+      <section class="bill-layout">
+        <form class="bill-form section-panel" [formGroup]="form" (ngSubmit)="submit()">
+          <mat-form-field appearance="outline">
+            <mat-label>Card</mat-label>
+            <mat-select formControlName="cardId">
+              @for (card of cards(); track card.id) {
+                <mat-option [value]="card.id">{{ card.name }} · •••• {{ card.last4 }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+ 
+          <mat-form-field appearance="outline">
+            <mat-label>Payment amount</mat-label>
+            <input matInput type="number" min="0.01" step="0.01" formControlName="amount" />
+            @if (form.controls.amount.hasError('required')) {
+              <mat-error>Enter an amount.</mat-error>
+            } @else if (form.controls.amount.hasError('min')) {
+              <mat-error>The amount must be at least $0.01.</mat-error>
+            } @else if (exceedsBalance()) {
+              <mat-error>The amount cannot be more than the current balance.</mat-error>
+            }
+          </mat-form-field>
+ 
+          <button mat-flat-button type="submit" class="primary-action">Make payment</button>
+ 
+          @if (confirmation(); as done) {
+            <p class="confirmation" role="status">
+              <mat-icon>check_circle</mat-icon>
+              Payment of {{ done.amount | currency }} applied to {{ done.cardName }}.
+            </p>
+          }
+        </form>
+ 
+        @if (selectedCard(); as card) {
+          <aside class="bill-summary section-panel">
+            <app-payment-card [card]="card" variant="primary" />
+            <div class="summary-row">
+              <span>Current balance</span>
+              <strong>{{ card.currentBalance | currency }}</strong>
+            </div>
+            <div class="summary-row">
+              <span>Remaining amount</span>
+              <strong>{{ card.creditLimit - card.currentBalance | currency }}</strong>
+            </div>
+            <a mat-button class="text-action" [routerLink]="['/reports']" [queryParams]="{ card: card.id }">
+              <mat-icon>bar_chart</mat-icon>
+              View report
+            </a>
+          </aside>
+        }
+      </section>
+    }
+  }
+}
+ 
+ 

@@ -1,0 +1,17 @@
+:host { display: block; }
+    .mini-card { position: relative; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; width: 100%; aspect-ratio: 1.586 / 1; padding: 16px 18px 14px; overflow: hidden; border-radius: 12px; color: #fff; isolation: isolate; }
+    .mini-card::before { content: ''; position: absolute; inset: 18% -35% -45% -35%; z-index: -1; border-radius: 50%; background: rgba(255, 255, 255, .09); }
+    .primary-card { background: linear-gradient(160deg, #7b66a1 0%, #62507f 60%, #54426f 100%); }
+    .secondary-card { background: linear-gradient(160deg, #2a8a78 0%, #1d6b5d 60%, #155246 100%); }
+    .mini-card-top, .mini-card-bottom { display: flex; align-items: center; justify-content: space-between; }
+    .card-label { font-size: 11px; font-weight: 700; letter-spacing: .3px; }
+    .card-label b { margin-left: 5px; color: #e8dcc2; font-size: 8px; }
+    .mini-card-top mat-icon { color: #f1ecf7; font-size: 20px; transform: rotate(90deg); }
+    .mini-card-chip { width: 36px; height: 28px; margin-top: 4px; border: 1px solid #b8912f; border-radius: 5px; background: linear-gradient(135deg, #fbe08a 0%, #e0b44e 55%, #c9962f 100%); }
+    .mini-card-number { font-size: 14px; font-weight: 500; letter-spacing: 1.6px; white-space: nowrap; }
+    .mini-card-meta { display: flex; align-items: center; gap: 12px; margin-top: 4px; color: #e7e0f0; font-size: 9px; letter-spacing: .4px; }
+    .cvv-value { letter-spacing: 1px; }
+    .cvv-toggle { width: 24px; height: 24px; margin-left: auto; padding: 2px; color: #f1ecf7; }
+    .cvv-toggle mat-icon { width: 16px; height: 16px; font-size: 16px; }
+    .mini-card-bottom { color: #e7e0f0; font-size: 8px; font-weight: 650; letter-spacing: .8px; text-transform: uppercase; }
+    .mini-card-bottom strong { color: #fff; font-size: 14px; font-style: italic; letter-spacing: -.5px; }

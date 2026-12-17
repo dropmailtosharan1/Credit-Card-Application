@@ -1,0 +1,94 @@
+{
+  "roles": [
+    "Regular user",
+    "Admin user"
+  ],
+  "statuses": [
+    "Active",
+    "Locked"
+  ],
+  "users": [
+    {
+      "id": "usr-001",
+      "name": "Olivia Martin",
+      "email": "olivia.martin@email.com",
+      "role": "Regular user",
+      "status": "Active",
+      "lastSeen": "Today, 9:14 AM"
+    },
+    {
+      "id": "usr-002",
+      "name": "Jackson Lee",
+      "email": "jackson.lee@email.com",
+      "role": "Regular user",
+      "status": "Active",
+      "lastSeen": "Today, 8:52 AM"
+    },
+    {
+      "id": "usr-003",
+      "name": "Isabella Nguyen",
+      "email": "isabella.nguyen@email.com",
+      "role": "Admin user",
+      "status": "Active",
+      "lastSeen": "Yesterday"
+    },
+    {
+      "id": "usr-004",
+      "name": "Ethan Wright",
+      "email": "ethan.wright@email.com",
+      "role": "Regular user",
+      "status": "Locked",
+      "lastSeen": "Dec 11, 2026"
+    },
+    {
+      "id": "usr-005",
+      "name": "Priya Raman",
+      "email": "priya.raman@email.com",
+      "role": "Regular user",
+      "status": "Active",
+      "lastSeen": "Dec 14, 2026"
+    },
+    {
+      "id": "usr-006",
+      "name": "Marcus Chen",
+      "email": "marcus.chen@email.com",
+      "role": "Regular user",
+      "status": "Active",
+      "lastSeen": "Dec 13, 2026"
+    },
+    {
+      "name": "Aliova Vana",
+      "email": "aliova@gmail.com",
+      "role": "Admin user",
+      "status": "Active",
+      "id": "c7221883-758b-44d9-90fc-99b126d171da",
+      "lastSeen": "Never"
+    },
+    {
+      "name": "Harohi Kina",
+      "email": "harohi@gmail.com",
+      "role": "Regular user",
+      "status": "Active",
+      "id": "9daa9717-e1eb-4714-b3f1-5e7b948bf5c4",
+      "lastSeen": "Never"
+    },
+    {
+      "name": "Vass Kanni",
+      "email": "vass@gmail.com",
+      "role": "Regular user",
+      "status": "Active",
+      "id": "c6243be9-31d1-4174-90ca-deda087cb0dd",
+      "lastSeen": "Never"
+    },
+    {
+      "name": "Dass Kamla",
+      "email": "dass@gmail.com",
+      "role": "Regular user",
+      "status": "Active",
+      "id": "294e62b4-4774-4650-a789-e887663b934b",
+      "lastSeen": "Never"
+    }
+  ]
+}
+ 
+ 

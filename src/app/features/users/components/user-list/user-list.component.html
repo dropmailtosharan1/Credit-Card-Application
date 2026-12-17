@@ -1,0 +1,89 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">ADMINISTRATION <span>·</span> ACCESS CONTROL</p>
+    <h1>User management</h1>
+    <p class="heading-subtitle">Add, update and remove CardDemo users.</p>
+  </div>
+  <button mat-flat-button class="primary-action" (click)="openForm(null)">
+    <mat-icon>person_add</mat-icon>Add user
+  </button>
+</section>
+ 
+@switch (state().status) {
+  @case ('loading') {
+    <app-status-message status="loading" message="Loading users..." />
+  }
+  @case ('error') {
+    <app-status-message status="error" [message]="state().error ?? ''" />
+  }
+  @default {
+    <section class="section-panel table-panel">
+      <div class="table-toolbar">
+        <app-search-filter placeholder="Search users" [(value)]="searchTerm" />
+        <mat-form-field appearance="outline">
+          <mat-label>Status</mat-label>
+          <mat-select [value]="statusFilter()" (valueChange)="statusFilter.set($event)">
+            @for (option of statusOptions(); track option) {
+              <mat-option [value]="option">{{ option }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+ 
+      @if (filteredUsers().length === 0) {
+        <app-status-message status="empty" message="No users match your filters." />
+      } @else {
+        <div class="table-scroll">
+          <table mat-table [dataSource]="dataSource" matSort class="data-table">
+            <ng-container matColumnDef="user">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>User</th>
+              <td mat-cell *matCellDef="let row">
+                <span class="user-cell">
+                  <span class="user-avatar">{{ initials(row.name) }}</span>
+                  <span><strong>{{ row.name }}</strong><small>{{ row.email }}</small></span>
+                </span>
+              </td>
+            </ng-container>
+ 
+            <ng-container matColumnDef="role">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Role</th>
+              <td mat-cell *matCellDef="let row">{{ row.role }}</td>
+            </ng-container>
+ 
+            <ng-container matColumnDef="status">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
+              <td mat-cell *matCellDef="let row">
+                <span class="status-pill" [class.active]="row.status === 'Active'" [class.locked]="row.status === 'Locked'">
+                  {{ row.status }}
+                </span>
+              </td>
+            </ng-container>
+ 
+            <ng-container matColumnDef="lastSeen">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Last sign in</th>
+              <td mat-cell *matCellDef="let row">{{ row.lastSeen }}</td>
+            </ng-container>
+ 
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef>Actions</th>
+              <td mat-cell *matCellDef="let row">
+                <button mat-icon-button class="edit-action" [attr.aria-label]="'Edit ' + row.name" matTooltip="Edit user" (click)="openForm(row)">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-icon-button class="delete-action" [attr.aria-label]="'Delete ' + row.name" matTooltip="Delete user" (click)="confirmDelete(row)">
+                  <mat-icon>delete_outline</mat-icon>
+                </button>
+              </td>
+            </ng-container>
+ 
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+          </table>
+        </div>
+        <mat-paginator [pageSizeOptions]="[5, 10, 25]" [pageSize]="5" showFirstLastButtons />
+      }
+    </section>
+  }
+}
+ 
+ 

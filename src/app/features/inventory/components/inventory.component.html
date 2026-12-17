@@ -1,0 +1,98 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">ADMINISTRATION <span>·</span> REFERENCE</p>
+    <h1>Application inventory</h1>
+    <p class="heading-subtitle">Online transactions, maps, programs and batch jobs across CardDemo.</p>
+  </div>
+  <span class="inventory-count">
+    <mat-icon>account_tree</mat-icon>{{ state().data?.online?.length ?? 0 }} online transactions
+  </span>
+</section>
+ 
+@switch (state().status) {
+  @case ('loading') {
+    <app-status-message status="loading" message="Loading inventory..." />
+  }
+  @case ('error') {
+    <app-status-message status="error" [message]="state().error ?? ''" />
+  }
+  @default {
+    <section class="section-panel table-panel">
+      <div class="table-toolbar">
+        <app-search-filter placeholder="Find transaction, map, program or job" [(value)]="searchTerm" />
+      </div>
+ 
+      <mat-tab-group>
+        <mat-tab label="Online transactions">
+          @if (online().length === 0) {
+            <app-status-message status="empty" message="No online transactions match your search." />
+          } @else {
+            <div class="table-scroll">
+              <table class="native-table">
+                <thead>
+                  <tr>
+                    <th>Transaction</th>
+                    <th>BMS map</th>
+                    <th>Program</th>
+                    <th>Function</th>
+                    <th>Access</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (entry of online(); track entry.transaction) {
+                    <tr>
+                      <td><strong class="mono-text">{{ entry.transaction }}</strong></td>
+                      <td class="mono-text">{{ entry.map }}</td>
+                      <td class="mono-text">{{ entry.program }}</td>
+                      <td>{{ entry.functionName }}</td>
+                      <td>
+                        <span class="access-label" [class.admin-access]="entry.access === 'Admin user'">{{ entry.access }}</span>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </mat-tab>
+ 
+        <mat-tab label="Batch jobs">
+          @if (batch().length === 0) {
+            <app-status-message status="empty" message="No batch jobs match your search." />
+          } @else {
+            <div class="table-scroll">
+              <table class="native-table">
+                <thead>
+                  <tr>
+                    <th>Job</th>
+                    <th>Program</th>
+                    <th>Function</th>
+                    <th>Last run</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (job of batch(); track job.job) {
+                    <tr>
+                      <td><strong class="mono-text">{{ job.job }}</strong></td>
+                      <td class="mono-text">{{ job.program }}</td>
+                      <td>{{ job.functionName }}</td>
+                      <td>{{ job.lastRun }}</td>
+                      <td>
+                        <span class="status-pill" [class.active]="job.status === 'Complete'" [class.running-pill]="job.status === 'Running'" [class.pending]="job.status === 'Queued' || job.status === 'Scheduled'">
+                          {{ job.status }}
+                        </span>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </mat-tab>
+      </mat-tab-group>
+    </section>
+  }
+}
+ 
+ 

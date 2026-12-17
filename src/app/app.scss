@@ -1,0 +1,96 @@
+:host {
+    --ink: #1d302d;
+    --muted: #788581;
+    --line: #e6e9e4;
+    --canvas: #f5f6f3;
+    --paper: #fff;
+    --green: #27776a;
+    --green-dark: #1e6258;
+    --amber: #e8a34c;
+    --serif: 'DM Serif Display', Georgia, serif;
+    display: block;
+    min-height: 100vh;
+    color: var(--ink);
+}
+ 
+* { box-sizing: border-box; }
+button { font: inherit; }
+ 
+.app-shell { display: flex; min-height: 100vh; background: var(--canvas); }
+.nav-count { display: grid; width: 20px; height: 20px; place-items: center; border-radius: 50%; background: #dfab63; color: #263d36; font-size: 10px; font-weight: 700; }
+.top-avatar { display: grid; width: 31px; height: 31px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: #e2c29a; color: #554331; font-size: 10px; font-weight: 750; }
+ 
+.main-area { width: calc(100% - 252px); min-width: 0; min-height: 100vh; margin-left: 252px; }
+.icon-action { position: relative; color: #51635d; }
+.icon-action mat-icon { font-size: 21px; }
+.notification-dot { position: absolute; top: 9px; right: 9px; width: 6px; height: 6px; border: 1px solid #fff; border-radius: 50%; background: #d9775d; }
+.top-avatar { width: 30px; height: 30px; }
+.page-content { width: min(100%, 1440px); margin: 0 auto; padding: 35px 43px 24px; }
+.page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin: 4px 0 26px; }
+.eyebrow { margin: 0 0 8px; color: #87918c; font-size: 9px; font-weight: 750; letter-spacing: 1.05px; line-height: 1.4; text-transform: uppercase; }
+.eyebrow span { padding: 0 4px; color: #c2c8c2; }
+h1,h2,p { margin-top: 0; }
+.page-heading h1 { margin: 0; color: #20342f; font-family: var(--serif); font-size: 34px; font-weight: 400; letter-spacing: 0; line-height: 1.15; }
+.page-heading h1 em { color: #408170; font-weight: 400; }
+.heading-subtitle { margin: 8px 0 0; color: #78847f; font-size: 12px; }
+.primary-action.mat-mdc-unelevated-button { min-height: 39px; padding: 0 15px; border-radius: 5px; background: #27776a; color: #fff; font-size: 11px; font-weight: 650; }
+.primary-action.mat-mdc-unelevated-button:hover { background: #1e6258; }
+.primary-action mat-icon,.secondary-action mat-icon { width: 17px; height: 17px; margin-right: 5px; font-size: 17px; }
+.secondary-action.mat-mdc-outlined-button { min-height: 38px; border-color: #dce2dc; border-radius: 5px; color: #40564f; font-size: 11px; }
+ 
+.section-panel { border: 1px solid #e6e9e4; border-radius: 7px; background: #fff; }
+.section-panel { padding: 18px 19px; }
+.table-toolbar h2 { margin: 0; color: #2b3c37; font-size: 15px; font-weight: 650; letter-spacing: 0; }
+.transaction-list { margin-top: 12px; }
+.page-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 25px; padding-top: 12px; border-top: 1px solid #e6eae5; color: #9aa39d; font-size: 9px; }
+.page-footer > span:last-child { display: inline-flex; align-items: center; gap: 5px; }
+.page-footer mat-icon { width: 13px; height: 13px; color: #70a489; font-size: 13px; }
+ 
+.admin-content-grid { margin-top: 16px; }
+ 
+.status-pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border-radius: 20px; background: #f0f2ef; color: #748079; font-size: 9px; font-weight: 650; white-space: nowrap; }
+.status-pill.active { background: #e7f3eb; color: #39775b; }
+.status-pill.pending { background: #fbf0df; color: #9b733b; }
+.status-pill.locked { background: #f8e9e6; color: #a0564b; }
+ 
+.table-panel { padding: 0; overflow: hidden; }
+.table-toolbar { display: flex; min-height: 79px; align-items: center; justify-content: space-between; gap: 15px; padding: 14px 19px 5px; }
+.table-toolbar .eyebrow { margin-bottom: 5px; }
+.table-toolbar h2 { display: flex; align-items: center; gap: 8px; }
+.table-scroll { overflow-x: auto; }
+.data-table,.native-table { width: 100%; min-width: 680px; border-collapse: collapse; }
+.data-table .mat-mdc-header-row,.native-table thead { height: 38px; background: #f8f9f7; }
+.data-table .mat-mdc-header-cell,.native-table th { padding: 0 14px; border-bottom: 1px solid #edf0ec; color: #88928d; font-size: 11px; font-weight: 750; letter-spacing: .65px; text-align: left; white-space: nowrap; }
+.data-table .mat-mdc-cell,.native-table td { height: 53px; padding: 0 14px; border-bottom: 1px solid #eff1ee; color: #6c7972; font-size: 10px; white-space: nowrap; }
+.data-table .mat-mdc-cell strong,.native-table td > strong { color: #3d4d46; font-weight: 650; }
+.data-table .amount-cell { color: #364b40; font-weight: 650; }
+.data-table tr:last-child .mat-mdc-cell,.native-table tbody tr:last-child td { border-bottom: 0; }
+.native-table th:first-child,.native-table td:first-child,.data-table th:first-child,.data-table td:first-child { padding-left: 20px; }
+.native-table th:last-child,.native-table td:last-child,.data-table th:last-child,.data-table td:last-child { padding-right: 20px; }
+.native-table tbody tr:hover,.data-table .mat-mdc-row:hover { background: #fbfcfa; }
+.mono-text { color: #4d675d; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .2px; }
+.access-label { color: #718079; font-size: 9px; }
+.access-label.admin-access { color: #a27441; }
+ 
+ 
+@media (min-width: 1500px) { .page-content { padding-right: 56px; padding-left: 56px; } }
+@media (max-width: 1120px) {
+    .main-area { width: calc(100% - 220px); margin-left: 220px; }
+    .page-content { padding-right: 28px; padding-left: 28px; }
+}
+@media (max-width: 800px) {
+    .main-area { width: calc(100% - 64px); margin-left: 64px; }
+    .page-content { padding: 27px 20px 18px; }
+}
+@media (max-width: 560px) {
+    .page-content { padding: 22px 13px 16px; }
+    .page-heading { align-items: flex-start; flex-direction: column; margin-bottom: 19px; }
+    .page-heading h1 { font-size: 29px; }
+    .heading-subtitle { max-width: 290px; font-size: 11px; line-height: 1.6; }
+    .section-panel { padding: 15px; }
+    .table-toolbar h2 { font-size: 14px; }
+    .table-toolbar { align-items: flex-start; flex-direction: column; padding: 15px 14px 7px; }
+    .page-footer { margin-top: 18px; }
+}
+ 
+ 

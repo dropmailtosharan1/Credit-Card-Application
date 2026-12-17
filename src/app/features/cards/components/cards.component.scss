@@ -1,0 +1,16 @@
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; }
+.card-tile { min-width: 0; cursor: pointer; border-radius: 12px; }
+.card-tile:focus-visible { outline: 2px solid #41836a; outline-offset: 3px; }
+.delete-card-action { margin-top: 6px; color: #a64b44; }
+.card-details { margin-top: 12px; color: #66746d; font-size: 10px; }
+.card-detail-row { display: flex; align-items: center; gap: 7px; }
+.card-detail-row strong { margin-left: auto; color: #3b7c61; font-size: 9px; }
+.card-detail-row strong.locked { color: #a96d5b; }
+.card-detail-row strong.pending { color: #b67d3d; }
+.card-detail-row.muted { margin-top: 6px; color: #87918b; font-size: 9px; }
+.card-detail-row.muted span:last-child { margin-left: auto; }
+.card-state-dot { width: 6px; height: 6px; border-radius: 50%; background: #52a67f; }
+.card-state-dot.locked { background: #a96d5b; }
+.card-state-dot.pending { background: #dbac62; }
+ 
+ 

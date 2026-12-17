@@ -1,0 +1,19 @@
+.bill-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 22px; align-items: start; }
+.bill-form { display: flex; flex-direction: column; gap: 6px; }
+.bill-summary { display: flex; flex-direction: column; gap: 12px; }
+ 
+.summary-row { display: flex; justify-content: space-between; color: #66746d; font-size: 13px; }
+.summary-row strong { color: #2b3c37; }
+ 
+.primary-action { align-self: flex-start; margin-top: 8px; }
+ 
+.confirmation { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; color: #3b7c61; font-weight: 600; }
+ 
+.text-action { align-self: flex-start; color: #3b7c61; }
+.text-action mat-icon { margin-right: 4px; font-size: 18px; width: 18px; height: 18px; vertical-align: middle; }
+ 
+@media (max-width: 800px) {
+  .bill-layout { grid-template-columns: 1fr; }
+}
+ 
+ 
